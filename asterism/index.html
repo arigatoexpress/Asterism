@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asterism</title>
+  <meta
+    name="description"
+    content="Asterism is a local-first creative operating system for turning ambitious ideas into visible constellations, ranked bets, and a seven-day expedition."
+  >
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="page-shell">
+    <header class="hero panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Creative Operating System</p>
+        <h1>Asterism</h1>
+        <p class="lede">
+          Give your biggest ideas mass. Map them into a constellation, let the engine name a
+          North Star, and leave with a seven-day expedition instead of a vague mood.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="button button-primary" data-action="load-sample">
+          Load Sample Constellation
+        </button>
+        <button type="button" class="button" data-action="surprise">
+          Surprise Me
+        </button>
+        <button type="button" class="button" data-action="export">
+          Export Manifesto
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel composer">
+        <div class="section-heading">
+          <p class="section-label">Forge A Star</p>
+          <h2>Seed An Idea</h2>
+        </div>
+
+        <form id="idea-form" class="idea-form">
+          <div class="field">
+            <label for="idea-title">Title</label>
+            <input id="idea-title" name="title" type="text" maxlength="80" required>
+          </div>
+
+          <div class="field">
+            <label for="idea-premise">Premise</label>
+            <textarea
+              id="idea-premise"
+              name="premise"
+              rows="4"
+              maxlength="320"
+              required
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="idea-first-move">First Move</label>
+            <textarea
+              id="idea-first-move"
+              name="firstMove"
+              rows="3"
+              maxlength="220"
+              required
+            ></textarea>
+          </div>
+
+          <div class="sliders">
+            <div class="slider-row">
+              <label for="wonder">Wonder</label>
+              <output id="wonder-output" for="wonder">7</output>
+              <input id="wonder" name="wonder" type="range" min="1" max="10" value="7">
+            </div>
+
+            <div class="slider-row">
+              <label for="leverage">Leverage</label>
+              <output id="leverage-output" for="leverage">6</output>
+              <input id="leverage" name="leverage" type="range" min="1" max="10" value="6">
+            </div>
+
+            <div class="slider-row">
+              <label for="difficulty">Difficulty</label>
+              <output id="difficulty-output" for="difficulty">5</output>
+              <input id="difficulty" name="difficulty" type="range" min="1" max="10" value="5">
+            </div>
+
+            <div class="slider-row">
+              <label for="obsession">Obsession</label>
+              <output id="obsession-output" for="obsession">8</output>
+              <input id="obsession" name="obsession" type="range" min="1" max="10" value="8">
+            </div>
+
+            <div class="slider-row">
+              <label for="risk">Risk</label>
+              <output id="risk-output" for="risk">4</output>
+              <input id="risk" name="risk" type="range" min="1" max="10" value="4">
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="button button-primary" id="submit-button">
+              Forge Star
+            </button>
+            <button type="button" class="button button-quiet" id="cancel-edit" hidden>
+              Cancel Edit
+            </button>
+          </div>
+        </form>
+
+        <div class="composer-note">
+          <p>
+            The engine favors ideas with high pull, believable momentum, and just enough danger to
+            stay electric.
+          </p>
+        </div>
+      </section>
+
+      <section class="panel map-panel">
+        <div class="section-heading inline-heading">
+          <div>
+            <p class="section-label">Sky Map</p>
+            <h2>Constellation</h2>
+          </div>
+          <p class="axis-note">Wonder on the horizon. Leverage in the climb.</p>
+        </div>
+
+        <div class="map-frame">
+          <svg id="constellation-map" viewBox="0 0 720 460" role="img" aria-label="Asterism constellation map"></svg>
+          <div class="empty-state" id="map-empty-state">
+            Add a few stars and the sky starts talking back.
+          </div>
+        </div>
+      </section>
+
+      <section class="panel insight-panel">
+        <div class="section-heading">
+          <p class="section-label">Decision Engine</p>
+          <h2>North Star</h2>
+        </div>
+        <div id="north-star-card" class="north-star-card"></div>
+
+        <div class="divider"></div>
+
+        <div class="section-heading compact">
+          <p class="section-label">Manifesto</p>
+          <h2>Creative Weather</h2>
+        </div>
+        <div id="manifesto-lines" class="manifesto-lines"></div>
+
+        <div class="divider"></div>
+
+        <div class="section-heading compact">
+          <p class="section-label">Expedition</p>
+          <h2>Seven Days</h2>
+        </div>
+        <ol id="expedition-list" class="expedition-list"></ol>
+      </section>
+
+      <section class="panel field-notes">
+        <div class="section-heading inline-heading">
+          <div>
+            <p class="section-label">Field Notes</p>
+            <h2>All Stars</h2>
+          </div>
+          <button type="button" class="button button-quiet" data-action="reset">
+            Reset Constellation
+          </button>
+        </div>
+
+        <div id="idea-list" class="idea-list"></div>
+      </section>
+    </main>
+
+    <footer class="status-bar panel">
+      <div>
+        <p class="section-label">Status</p>
+        <p id="status-summary" class="status-summary">No stars yet.</p>
+      </div>
+      <div class="status-pill-row" id="status-pills"></div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

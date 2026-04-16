@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#17253a" />
+      <stop offset="100%" stop-color="#4c76cb" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#f7c16c" />
+      <stop offset="100%" stop-color="#d9664a" />
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#sky)" />
+  <circle cx="38" cy="78" r="9" fill="url(#glow)" />
+  <circle cx="64" cy="42" r="12" fill="url(#glow)" />
+  <circle cx="92" cy="74" r="7" fill="url(#glow)" />
+  <path
+    d="M38 78 L64 42 L92 74"
+    fill="none"
+    stroke="#f7e9d1"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
